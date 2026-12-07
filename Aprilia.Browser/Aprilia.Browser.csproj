@@ -21,5 +21,7 @@
   </ItemGroup>
   <ItemGroup>
     <TrimmerRootAssembly Include="Aprilia" />
+    <TrimmerRootAssembly Include="SkiaSharp" />
+    <TrimmerRootAssembly Include="Avalonia.Skia" />
   </ItemGroup>
 </Project>
