@@ -32,6 +32,7 @@
         
         <FontFamily x:Key="Phosphor">avares://Aprilia/Assets/Fonts/Phosphor.ttf#Phosphor</FontFamily>
         <FontFamily x:Key="ExoFontRegular">avares://Aprilia/Assets/Fonts/Exo2-Regular.ttf#Exo 2</FontFamily>
+        <FontFamily x:Key="TapestryFontRegular">avares://Aprilia/Assets/Fonts/Tapestry-Regular.ttf#Tapestry</FontFamily>
         
         
         

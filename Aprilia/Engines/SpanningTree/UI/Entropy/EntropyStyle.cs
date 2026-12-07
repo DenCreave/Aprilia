@@ -1,9 +1,11 @@
+using System;
 using Aprilia.Engines.SpanningTree.Theme;
 using Aprilia.Engines.SpanningTree.TorrentLayer;
 using Aprilia.Interfaces;
 using Aprilia.Models;
 using Avalonia;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 
 namespace Aprilia.Engines.SpanningTree.UI.Entropy;
 
@@ -20,6 +22,11 @@ public class EntropyStyle
     public double DotGlowRadius { get; }
     public double DotGlowRatio { get; }
     public int LUTCount { get; }
+    
+    public RenderTargetBitmap[] CachedDots { get; }
+    
+    // Standard baseline DPI for 1x scaling in Avalonia
+    private readonly Vector _baselineDpi = new Vector(96, 96);
 
     public EntropyStyle(TorrentLayerLoader loader)
     {
@@ -47,12 +54,16 @@ public class EntropyStyle
         DotRadius = 2.5;
         DotGlowRatio = 3;
         DotGlowRadius = DotRadius * DotGlowRatio;
-        
+
+        CachedDots = new RenderTargetBitmap[LUTCount];
         GeneratePalette(colorStart, colorEnd);
     }
 
     private void GeneratePalette(Color colorStart, Color colorEnd)
     {
+        int bitmapSize = (int)Math.Ceiling(DotGlowRadius * 2);
+        double center = bitmapSize / 2.0;
+        
         for (int i = 0; i < LUTCount; i++)
         {
             double amount = i / (double)LUTCount; 
@@ -73,6 +84,18 @@ public class EntropyStyle
                     new GradientStop(Color.FromArgb(0, color.R, color.G, color.B), 1.0),
                 }
             };
+            
+            // generate  cache.
+            var rtb = new RenderTargetBitmap(new PixelSize(bitmapSize, bitmapSize), _baselineDpi);
+            using (var ctx = rtb.CreateDrawingContext())
+            {
+                
+                ctx.DrawEllipse(GlowPalette[i], null, new Point(center, center), DotGlowRadius, DotGlowRadius);
+                ctx.DrawEllipse(CorePalette[i], null, new Point(center, center), DotRadius, DotRadius);
+            }
+            
+            CachedDots[i] = rtb;
+
         }
     }
 

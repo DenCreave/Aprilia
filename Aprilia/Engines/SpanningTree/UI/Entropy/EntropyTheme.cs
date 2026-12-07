@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using Aprilia.Engines.SpanningTree.Theme;
 using Aprilia.Models;
@@ -14,9 +15,15 @@ public class EntropyTheme(
     private readonly CameraState _camera = camera;
     public ThemeGroup ThemeGroup => ThemeGroup.Entropy;
     public StyleArchive StyleArchive { get; } = styleArchive;
+    private readonly Stopwatch _perfTimer = new();
+    
+    private int _frameCount = 0;
+    private double _totalMs = 0;
+
 
     public void Draw(DrawingContext context, Animap[] currentScene)
     {
+        _perfTimer.Restart();
         int totalLayers = currentScene.Length;
 
         // 1. FIND THE FURTHEST LAYER (Z-Sorting)
@@ -52,7 +59,7 @@ public class EntropyTheme(
 
             double x = animap.TorrentLayer.ResolutionNote.X;
             double y = animap.TorrentLayer.ResolutionNote.Y;
-            double lengthSq = (x * x) + (y * y);
+            //double lengthSq = (x * x) + (y * y);
 
             var scaleMatrix = Matrix.CreateTranslation(-centerX, -centerY)
                               * Matrix.CreateScale(scale, scale)
@@ -64,7 +71,7 @@ public class EntropyTheme(
                 foreach (var vertex in animap.Graph.Vertices)
                 {
                     int colorIndex = GetPaletteIndex(vertex, x, y);
-
+                    /*
                     var glowBrush = StyleArchive.EntropyStyle.GlowPalette[colorIndex];
                     var coreBrush = StyleArchive.EntropyStyle.CorePalette[colorIndex];
 
@@ -84,9 +91,34 @@ public class EntropyTheme(
 
                     context.DrawEllipse(StyleArchive.EntropyStyle.BGLayer, null, new Point(vertex.Cox, vertex.Coy),
                         StyleArchive.EntropyStyle.DotRadius, StyleArchive.EntropyStyle.DotRadius);*/
+                    
+                    var cachedDot = StyleArchive.EntropyStyle.CachedDots[colorIndex];
+
+                    // DYNAMIC RECTANGLE SIZING
+                    double offset = StyleArchive.EntropyStyle.DotGlowRadius;
+                    double size = offset * 2;
+
+                    // Shift the top-left corner of the image up and left by the radius, 
+                    // so the center of the image sits perfectly on the vertex!
+                    var rect = new Rect(vertex.Cox - offset, vertex.Coy - offset, size, size);
+                    
+                    context.DrawImage(cachedDot, rect);
+
                 }
             }
         }
+        _perfTimer.Stop(); // STOP THE CLOCK
+        _totalMs += _perfTimer.Elapsed.TotalMilliseconds;
+        _frameCount++;
+
+        if (_frameCount >= 60) // Print the average every 60 frames (1 second)
+        {
+            Console.WriteLine($"[Engine Telemetry] Avg CPU Draw Time: {_totalMs / 60.0:F3} ms per frame");
+            _frameCount = 0;
+            _totalMs = 0;
+        }
+
+        //Console.WriteLine($"{_perfTimer.ElapsedMilliseconds}ms");
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

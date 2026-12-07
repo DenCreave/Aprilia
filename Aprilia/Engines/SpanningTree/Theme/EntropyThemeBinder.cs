@@ -23,13 +23,13 @@ public class EntropyThemeBinder: IThemeBinder
     public Animap[] ElicitateAnimap()
     {
         List<Animap> tmp = new();
-        int dotCount = 30;
+        int dotCount = 50;
     
         var particleMap = (GenericParticle)_mapLoader.Maps.First(x => x.Group == ThemeGroup.Generic && x.Name == DMName.Particle);
         particleMap.Configure(x => x.DotLimit = dotCount);
         
-        int[] primeBasesX = { 2, 5, 11, 17 };
-        int[] primeBasesY = { 3, 7, 3, 13 }; // Your preferred bases
+        int[] primeBasesX = { 2, 5, 11, 17};
+        int[] primeBasesY = { 3, 7, 3, 13}; // Your preferred bases
 
         for (int i = 0; i < primeBasesX.Length; i++)
         {

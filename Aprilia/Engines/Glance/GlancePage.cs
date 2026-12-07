@@ -11,5 +11,6 @@ public enum GlancePage
     Character,
     Dummy,
     Disabled,
+    Outro,
     Void
 }

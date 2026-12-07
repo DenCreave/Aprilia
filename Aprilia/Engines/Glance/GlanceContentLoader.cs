@@ -33,7 +33,7 @@ public sealed class GlanceContentLoader
             .ToList();
         
         
-        for (int i = 0; i < 9; i++)
+        for (int i = 0; i < 30; i++)
         {
             Pages.Add(new VoidContent());
         }
