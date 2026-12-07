@@ -24,4 +24,8 @@
     <TrimmerRootAssembly Include="SkiaSharp" />
     <TrimmerRootAssembly Include="Avalonia.Skia" />
   </ItemGroup>
+  <PropertyGroup>
+    <TrimMode>partial</TrimMode>
+    <TrimmerRootDescriptor>TrimmerRoots.xml</TrimmerRootDescriptor>
+  </PropertyGroup>
 </Project>
