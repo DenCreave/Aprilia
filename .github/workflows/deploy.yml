@@ -18,7 +18,7 @@ jobs:
         dotnet-version: '10.0.x'
 
     - name: Install WASM Tools Workload
-      run: dotnet workload install wasm-tools
+      run: dotnet workload install wasm-tools wasm-tools-net10
 
     - name: Publish Avalonia WebAssembly
       # This compiles the engine in Release mode (AOT) for maximum performance
