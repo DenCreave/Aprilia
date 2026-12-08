@@ -4,6 +4,8 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>enable</Nullable>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <WasmBuildNative>true</WasmBuildNative>
+    <WasmNativeStrip>true</WasmNativeStrip>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,13 +21,4 @@
   <ItemGroup>
     <StaticWebAssetFingerprintPattern Include="JS" Pattern="*.js" Expression="#[.{fingerprint}]!" />
   </ItemGroup>
-  <ItemGroup>
-    <TrimmerRootAssembly Include="Aprilia" />
-    <TrimmerRootAssembly Include="SkiaSharp" />
-    <TrimmerRootAssembly Include="Avalonia.Skia" />
-    <TrimmerRootAssembly Include="Avalonia.Media" />
-  </ItemGroup>
-  <PropertyGroup>
-    <TrimMode>partial</TrimMode>
-  </PropertyGroup>
 </Project>
