@@ -6,7 +6,7 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Aprilia.Views.Pages.OutroPageView"
              x:DataType="content:OutroContent">
-    
+
     <Grid Opacity="{Binding PageOpacity}" ZIndex="{Binding ZIndex}">
         <Grid.Transitions>
             <Transitions>
@@ -14,19 +14,20 @@
             </Transitions>
         </Grid.Transitions>
 
-        
-        <TextBlock Text="{Binding Farewell}" 
-                   FontFamily="{StaticResource TapestryFontRegular}" 
-                   FontSize="64" 
-                   Foreground="#590016" 
-                   HorizontalAlignment="Center" 
-                   VerticalAlignment="Center" 
-                   TextAlignment="Center"
-                   Opacity="0.7" >
-            <TextBlock.Effect>
-                <DropShadowEffect Color="#ab002b" BlurRadius="64"/>
-            </TextBlock.Effect>
-        </TextBlock>
-                   
+        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center">
+            <TextBlock Text="{Binding Farewell}"
+                       FontFamily="{StaticResource TapestryFontRegular}"
+                       FontSize="64"
+                       Foreground="#590016"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       TextAlignment="Center"
+                       Opacity="0.7">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="#ab002b" BlurRadius="64" />
+                </TextBlock.Effect>
+            </TextBlock>
+        </Viewbox>
+
     </Grid>
 </UserControl>

@@ -15,15 +15,15 @@ public class EntropyTheme(
     private readonly CameraState _camera = camera;
     public ThemeGroup ThemeGroup => ThemeGroup.Entropy;
     public StyleArchive StyleArchive { get; } = styleArchive;
-    private readonly Stopwatch _perfTimer = new();
+    /*private readonly Stopwatch _perfTimer = new();
     
     private int _frameCount = 0;
-    private double _totalMs = 0;
+    private double _totalMs = 0;*/
 
 
     public void Draw(DrawingContext context, Animap[] currentScene)
     {
-        _perfTimer.Restart();
+        //_perfTimer.Restart();
         int totalLayers = currentScene.Length;
 
         // 1. FIND THE FURTHEST LAYER (Z-Sorting)
@@ -107,7 +107,7 @@ public class EntropyTheme(
                 }
             }
         }
-        _perfTimer.Stop(); // STOP THE CLOCK
+        /*_perfTimer.Stop(); // STOP THE CLOCK
         _totalMs += _perfTimer.Elapsed.TotalMilliseconds;
         _frameCount++;
 
@@ -116,7 +116,7 @@ public class EntropyTheme(
             Console.WriteLine($"[Engine Telemetry] Avg CPU Draw Time: {_totalMs / 60.0:F3} ms per frame");
             _frameCount = 0;
             _totalMs = 0;
-        }
+        }*/
 
         //Console.WriteLine($"{_perfTimer.ElapsedMilliseconds}ms");
     }
