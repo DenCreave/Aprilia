@@ -23,8 +23,6 @@
     <TrimmerRootAssembly Include="Aprilia" />
     <TrimmerRootAssembly Include="SkiaSharp" />
     <TrimmerRootAssembly Include="Avalonia.Skia" />
-    <TrimmerRootAssembly Include="Svg.Skia" />
-    <TrimmerRootAssembly Include="Svg.Custom" />
   </ItemGroup>
   <PropertyGroup>
     <TrimMode>partial</TrimMode>
