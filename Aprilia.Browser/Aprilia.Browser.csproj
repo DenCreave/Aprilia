@@ -10,7 +10,6 @@
     <PackageReference Include="Avalonia.Browser" />
     <PackageReference Include="BouncyCastle.Cryptography" />
     <PackageReference Include="Svg.Controls.Avalonia" />
-    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="2.88.8" />
   </ItemGroup>
 
   <ItemGroup>
@@ -24,6 +23,7 @@
     <TrimmerRootAssembly Include="Aprilia" />
     <TrimmerRootAssembly Include="SkiaSharp" />
     <TrimmerRootAssembly Include="Avalonia.Skia" />
+    <TrimmerRootAssembly Include="Avalonia.Media" />
   </ItemGroup>
   <PropertyGroup>
     <TrimMode>partial</TrimMode>
