@@ -49,7 +49,7 @@ public sealed class GlanceController
         _isDecaying = false;
         _lastScrollTime = DateTime.Now;
         var currentPage = _contentLoader.Pages[State.CurrentFocus];
-        Console.WriteLine(deltaY+$" delta val UND at bottom:{currentPage.IsAtBottom}");
+        //Console.WriteLine(deltaY+$" delta val UND at bottom:{currentPage.IsAtBottom}");
         if (deltaY < 0 && !currentPage.IsAtBottom) return; 
         if (deltaY > 0 && !currentPage.IsAtTop) return;
         
@@ -58,7 +58,7 @@ public sealed class GlanceController
         _targetTicks += tickAmount;
         if (State.CurrentFocus == 0 && _targetTicks < 0) _targetTicks = 0;
         if (State.CurrentFocus == State.MaxPages - 1 && _targetTicks > 0) _targetTicks = 0;
-        Console.WriteLine($"delta Y: {deltaY}\n Tagerticks {_targetTicks}");
+        //Console.WriteLine($"delta Y: {deltaY}\n Tagerticks {_targetTicks}");
     }
 
     public void HandleMobile(double pixelDeltaY)
