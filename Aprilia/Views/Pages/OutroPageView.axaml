@@ -18,7 +18,7 @@
             <TextBlock Text="{Binding Farewell}"
                        FontFamily="{StaticResource TapestryFontRegular}"
                        FontSize="64"
-                       Foreground="#590016"
+                       Foreground="#ab002b"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        TextAlignment="Center"
