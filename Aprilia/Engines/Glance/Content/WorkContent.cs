@@ -27,7 +27,7 @@ public partial class WorkContent: ObservableObject, IGlanceContent
             Place = "EPAM Campus",
             Title = "ASP.NET Backend Developer (Project Education)",
             DateRange = "May 2026 - Aug 2026",
-            Description = "Simulated Agile enterprise environment for EPAM Campus Students who successfully finish the course.",
+            Description = "Simulated Agile enterprise environment for EPAM Campus Students who successfully finished the course.",
             AcquiredSkills = ["AWS Lambda", "PostgreSQL", "JWT Auth", "Agile/Scrum"]
         },
         new TimelineItem

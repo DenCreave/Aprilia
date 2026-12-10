@@ -34,12 +34,12 @@ public partial class EducationContent : ObservableObject, IGlanceContent
             Place = "University of Szeged Faculty of Science and Informatics",
             Title = "Computer Science",
             DateRange = "2019 - 2025",
-            Description = "Bachelors Degree",
+            Description = "Bachelor's Degree",
             AcquiredSkills = ["Computer Scientist", "Complexity theory", "Formal Languages", "Discrete mathematics", "Geoinformatics"]
         },
         new TimelineItem
         {
-            Place = "Budapest Műszaki Szakképzési Centrum",
+            Place = "Budapesti Műszaki Szakképzési Centrum",
             Title = "CAD / CAM / CNC",
             DateRange = "2017 - 2019",
             Description = "Manual and 2.5D CNC through G codes. First year was programming.",
